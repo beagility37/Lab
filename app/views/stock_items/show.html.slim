@@ -8,7 +8,7 @@ section.panel
     dt Склад
     dd = link_to @stock_item.warehouse.name, @stock_item.warehouse
     dt Количество
-    dd = @stock_item.quantity
+    dd = format_stock_quantity(@stock_item.quantity)
   .page-actions
     = link_to "Редактировать", edit_stock_item_path(@stock_item), class: "btn btn-outline-success"
     = button_to "Удалить", @stock_item, method: :delete, form: { data: { turbo_confirm: "Удалить складской остаток?" } }, class: "btn btn-outline-danger"

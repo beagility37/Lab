@@ -8,7 +8,7 @@ section.panel.panel--wide
     dt Цена
     dd = number_to_currency(@product.price, unit: "₽", format: "%n %u", separator: ",", delimiter: " ")
     dt Общий остаток
-    dd = @product.quantity
+    dd = format_stock_quantity(@product.quantity)
   .page-actions
     = link_to "Редактировать", edit_product_path(@product), class: "btn btn-outline-success"
     = button_to "Удалить", @product, method: :delete, form: { data: { turbo_confirm: "Удалить товар?" } }, class: "btn btn-outline-danger"
