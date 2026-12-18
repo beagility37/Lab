@@ -10,6 +10,7 @@
   .mb-3
     = form.label :document, "Внутренний документ", class: "form-label"
     = form.file_field :document, class: "form-control"
+  = render "shared/nested_stock_items", form: form, choices: @products, foreign_key: :product_id, label: "Товар", choice_label: ->(product) { [product.name.presence, product.sku].compact.join(" · ") }
   .page-actions
     = form.submit "Сохранить", class: "btn btn-success"
     = link_to "К списку складов", warehouses_path

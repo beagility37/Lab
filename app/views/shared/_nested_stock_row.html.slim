@@ -1,0 +1,15 @@
+- stock_item = item_form.object
+- removed = stock_item.marked_for_destruction?
+div data-nested-stock-row="" hidden=removed
+  - if stock_item.persisted?
+    = item_form.hidden_field :id
+    = item_form.hidden_field :_destroy, value: removed ? "1" : "0", data: { destroy_stock_item: true }
+  .row.g-2.align-items-end.mb-2
+    .col-sm
+      = item_form.label foreign_key, label, class: "form-label"
+      = item_form.collection_select foreign_key, choices, :id, choice_label, { include_blank: "Выберите из списка" }, { class: "form-select", disabled: removed }
+    .col-sm
+      = item_form.label :quantity, "Количество", class: "form-label"
+      = item_form.number_field :quantity, min: 0, step: 1, class: "form-control", disabled: removed
+    .col-sm-auto
+      button.btn.btn-outline-secondary type="button" data-action="nested-stock#remove" Убрать

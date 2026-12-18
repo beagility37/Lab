@@ -1,0 +1,13 @@
+fieldset.mb-3 data-controller="nested-stock"
+  legend.h5 Остатки
+  div data-nested-stock-target="rows"
+    - if form.object.stock_items.empty?
+      = form.fields_for :stock_items, StockItem.new, child_index: "0", include_id: false do |item_form|
+        = render "shared/nested_stock_row", item_form: item_form, choices: choices, foreign_key: foreign_key, label: label, choice_label: choice_label
+    - else
+      = form.fields_for :stock_items, include_id: false do |item_form|
+        = render "shared/nested_stock_row", item_form: item_form, choices: choices, foreign_key: foreign_key, label: label, choice_label: choice_label
+  template data-nested-stock-target="template"
+    = form.fields_for :stock_items, StockItem.new, child_index: "NEW_STOCK_ITEM", include_id: false do |item_form|
+      = render "shared/nested_stock_row", item_form: item_form, choices: choices, foreign_key: foreign_key, label: label, choice_label: choice_label
+  button.btn.btn-sm.btn-outline-success type="button" data-action="nested-stock#add" Добавить строку

@@ -1,6 +1,6 @@
 class StockItem < ApplicationRecord
-  belongs_to :product
-  belongs_to :warehouse, touch: true
+  belongs_to :product, inverse_of: :stock_items
+  belongs_to :warehouse, inverse_of: :stock_items, touch: true
 
   before_validation :assign_default_quantity, on: :create
   after_save :recalculate_product_quantities

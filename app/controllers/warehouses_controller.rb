@@ -1,6 +1,7 @@
 class WarehousesController < InventoryController
   before_action :require_admin, only: [:new, :create, :edit, :update, :destroy]
   before_action :set_warehouse, only: [:show, :edit, :update, :destroy]
+  before_action :load_stock_choices, only: [:new, :create, :edit, :update]
 
   def index
     @warehouses = warehouse_scope.order(:name, :id)
@@ -44,12 +45,19 @@ class WarehousesController < InventoryController
 
   private
 
+  def load_stock_choices
+    @products = product_scope.order(:name, :id)
+  end
+
   def set_warehouse
     @warehouse = warehouse_scope.find(params[:id])
   end
 
   def warehouse_params
-    attributes = params.require(:warehouse).permit(:name, :location, :document)
+    attributes = params.require(:warehouse).permit(
+      :name, :location, :document,
+      stock_items_attributes: [:id, :product_id, :quantity, :_destroy]
+    )
     document = attributes[:document].presence
     if document && !document.is_a?(ActionDispatch::Http::UploadedFile)
       raise ActionController::BadRequest, "Expected an uploaded document"

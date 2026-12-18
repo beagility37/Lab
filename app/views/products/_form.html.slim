@@ -16,6 +16,7 @@
   .mb-3
     = form.label :images, "Дополнительные изображения", class: "form-label"
     = form.file_field :images, multiple: true, include_hidden: false, accept: Product::IMAGE_CONTENT_TYPES.join(","), class: "form-control"
+  = render "shared/nested_stock_items", form: form, choices: @warehouses, foreign_key: :warehouse_id, label: "Склад", choice_label: ->(warehouse) { warehouse.name }
   .page-actions
     = form.submit "Сохранить", class: "btn btn-success"
     = link_to "К списку товаров", products_path

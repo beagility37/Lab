@@ -1,6 +1,7 @@
 class ProductsController < InventoryController
   before_action :require_admin, only: [:new, :create, :edit, :update, :destroy]
   before_action :set_product, only: [:show, :edit, :update, :destroy]
+  before_action :load_stock_choices, only: [:new, :create, :edit, :update]
 
   def index
     @products = product_scope.order(:name, :id)
@@ -48,12 +49,19 @@ class ProductsController < InventoryController
 
   private
 
+  def load_stock_choices
+    @warehouses = warehouse_scope.order(:name, :id)
+  end
+
   def set_product
     @product = product_scope.find(params[:id])
   end
 
   def product_params
-    params.require(:product).permit(:name, :sku, :price, :cover, images: [])
+    params.require(:product).permit(
+      :name, :sku, :price, :cover, images: [],
+      stock_items_attributes: [:id, :warehouse_id, :quantity, :_destroy]
+    )
   end
 
   def assign_product_attributes
