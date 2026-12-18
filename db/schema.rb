@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_18_173251) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_18_180001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -21,6 +21,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_18_173251) do
     t.integer "quantity"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["sku"], name: "index_products_on_sku", unique: true
   end
 
   create_table "stock_items", force: :cascade do |t|
@@ -29,6 +30,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_18_173251) do
     t.integer "quantity"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["product_id", "warehouse_id"], name: "index_stock_items_on_product_id_and_warehouse_id", unique: true
     t.index ["product_id"], name: "index_stock_items_on_product_id"
     t.index ["warehouse_id"], name: "index_stock_items_on_warehouse_id"
   end

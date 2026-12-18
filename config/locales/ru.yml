@@ -1,4 +1,32 @@
 ru:
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      blank: "не может быть пустым"
+      taken: "уже используется"
+      required: "обязательно для заполнения"
+      not_a_number: "должно быть числом"
+      not_an_integer: "должно быть целым числом"
+      greater_than_or_equal_to: "должно быть больше или равно %{count}"
+  activerecord:
+    attributes:
+      product:
+        sku: "Артикул"
+        price: "Цена"
+        quantity: "Количество"
+      warehouse:
+        name: "Название"
+      stock_item:
+        product: "Товар"
+        product_id: "Товар"
+        warehouse: "Склад"
+        quantity: "Количество"
+    errors:
+      models:
+        stock_item:
+          attributes:
+            product_id:
+              already_stocked: "уже учтён на этом складе"
   date:
     day_names:
       - Воскресенье
