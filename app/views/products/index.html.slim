@@ -1,0 +1,21 @@
+- content_for :title, "Товары"
+
+section.panel.panel--wide
+  h1 Товары
+  .page-actions
+    = link_to "Добавить товар", new_product_path, class: "btn btn-success"
+  .table-responsive
+    table.table.table-striped
+      thead
+        tr
+          th scope="col" Название
+          th scope="col" Артикул
+          th scope="col" Цена
+          th scope="col" Общий остаток
+      tbody
+        - @products.each do |product|
+          tr
+            td = link_to product.name.presence || product.sku, product
+            td = product.sku
+            td = number_to_currency(product.price, unit: "₽", format: "%n %u", separator: ",", delimiter: " ")
+            td = product.quantity

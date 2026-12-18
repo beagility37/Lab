@@ -1,5 +1,5 @@
 class Product < ApplicationRecord
-  has_many :stock_items
+  has_many :stock_items, dependent: :restrict_with_error
   has_many :warehouses, through: :stock_items
 
   validates :sku, presence: true, uniqueness: true

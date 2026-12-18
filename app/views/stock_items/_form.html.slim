@@ -1,0 +1,15 @@
+= render "shared/errors", record: stock_item
+
+= form_with model: stock_item, class: "record-form" do |form|
+  .mb-3
+    = form.label :product_id, "Товар", class: "form-label"
+    = form.collection_select :product_id, @products, :id, :name, { prompt: "Выберите товар" }, { required: true, class: "form-select" }
+  .mb-3
+    = form.label :warehouse_id, "Склад", class: "form-label"
+    = form.collection_select :warehouse_id, @warehouses, :id, :name, { prompt: "Выберите склад" }, { required: true, class: "form-select" }
+  .mb-3
+    = form.label :quantity, "Количество, шт.", class: "form-label"
+    = form.number_field :quantity, min: 0, step: 1, class: "form-control"
+  .page-actions
+    = form.submit "Сохранить", class: "btn btn-success"
+    = link_to "К остаткам", stock_items_path

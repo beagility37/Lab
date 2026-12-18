@@ -1,0 +1,12 @@
+= render "shared/errors", record: warehouse
+
+= form_with model: warehouse, class: "record-form" do |form|
+  .mb-3
+    = form.label :name, "Название", class: "form-label"
+    = form.text_field :name, required: true, class: "form-control"
+  .mb-3
+    = form.label :location, "Адрес", class: "form-label"
+    = form.text_field :location, class: "form-control"
+  .page-actions
+    = form.submit "Сохранить", class: "btn btn-success"
+    = link_to "К списку складов", warehouses_path

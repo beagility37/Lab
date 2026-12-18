@@ -1,0 +1,17 @@
+- content_for :title, "Склады"
+
+section.panel.panel--wide
+  h1 Склады
+  .page-actions
+    = link_to "Добавить склад", new_warehouse_path, class: "btn btn-success"
+  .table-responsive
+    table.table.table-striped
+      thead
+        tr
+          th scope="col" Название
+          th scope="col" Адрес
+      tbody
+        - @warehouses.each do |warehouse|
+          tr
+            td = link_to warehouse.name, warehouse
+            td = warehouse.location

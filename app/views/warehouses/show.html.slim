@@ -1,0 +1,11 @@
+- content_for :title, @warehouse.name
+
+section.panel.panel--wide
+  h1 = @warehouse.name
+  dl
+    dt Адрес
+    dd = @warehouse.location
+  .page-actions
+    = link_to "Редактировать", edit_warehouse_path(@warehouse), class: "btn btn-outline-success"
+    = button_to "Удалить", @warehouse, method: :delete, form: { data: { turbo_confirm: "Удалить склад?" } }, class: "btn btn-outline-danger"
+    = link_to "К списку складов", warehouses_path

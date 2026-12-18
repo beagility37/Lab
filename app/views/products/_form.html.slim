@@ -1,0 +1,15 @@
+= render "shared/errors", record: product
+
+= form_with model: product, class: "record-form" do |form|
+  .mb-3
+    = form.label :name, "Название", class: "form-label"
+    = form.text_field :name, class: "form-control"
+  .mb-3
+    = form.label :sku, "Артикул", class: "form-label"
+    = form.text_field :sku, required: true, class: "form-control"
+  .mb-3
+    = form.label :price, "Цена, ₽", class: "form-label"
+    = form.number_field :price, min: 0, step: "0.01", required: true, class: "form-control"
+  .page-actions
+    = form.submit "Сохранить", class: "btn btn-success"
+    = link_to "К списку товаров", products_path

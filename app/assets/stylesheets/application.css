@@ -9,6 +9,7 @@ body {
   grid-template-rows: auto 1fr;
   min-height: 100vh;
   margin: 0;
+  background-color: #eef4f0;
 }
 
 .site-header {
@@ -95,6 +96,31 @@ h1 {
 
 .panel p:last-child {
   margin-bottom: 0;
+}
+
+.panel--wide {
+  width: min(100%, 68rem);
+}
+
+.panel--wide h1 {
+  font-size: clamp(1.85rem, 5vw, 2.85rem);
+}
+
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.record-form {
+  max-width: 32rem;
+}
+
+.flash-message {
+  width: min(100%, 68rem);
+  margin-inline: auto;
 }
 
 .clock {

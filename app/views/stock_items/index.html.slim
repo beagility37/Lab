@@ -1,0 +1,21 @@
+- content_for :title, "Складские остатки"
+
+section.panel.panel--wide
+  h1 Складские остатки
+  .page-actions
+    = link_to "Добавить остаток", new_stock_item_path, class: "btn btn-success"
+  .table-responsive
+    table.table.table-striped
+      thead
+        tr
+          th scope="col" Товар
+          th scope="col" Артикул
+          th scope="col" Склад
+          th scope="col" Количество
+      tbody
+        - @stock_items.each do |stock_item|
+          tr
+            td = link_to stock_item.product.name.presence || stock_item.product.sku, stock_item
+            td = stock_item.product.sku
+            td = stock_item.warehouse.name
+            td = stock_item.quantity
