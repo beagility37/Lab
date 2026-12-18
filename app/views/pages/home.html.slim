@@ -1,0 +1,11 @@
+section.panel.welcome
+  h1 Система управления складом
+
+  dl.clock
+    div
+      dt День недели
+      dd = l(@current_time, format: "%A")
+    div
+      dt Время по Москве
+      dd
+        time datetime=@current_time.iso8601 = @current_time.strftime("%H:%M:%S")

@@ -6,14 +6,65 @@
 
 body {
   display: grid;
-  align-items: center;
+  grid-template-rows: auto 1fr;
   min-height: 100vh;
   margin: 0;
-  padding: clamp(1rem, 6vw, 5rem);
-  box-sizing: border-box;
 }
 
-.welcome {
+.site-header {
+  border-bottom: 1px solid #d6e3db;
+  background-color: #fff;
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  max-width: 68rem;
+  margin-inline: auto;
+  padding: 0.75rem clamp(1rem, 4vw, 3rem);
+}
+
+.brand {
+  color: #174f42;
+  font-size: 1.25rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.site-nav a {
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.4rem;
+  color: #31554d;
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  background-color: #e5f1eb;
+  color: #174f42;
+}
+
+a:focus-visible {
+  outline: 2px solid #257460;
+  outline-offset: 2px;
+}
+
+.page-content {
+  display: grid;
+  align-items: center;
+  padding: clamp(1rem, 6vw, 5rem);
+}
+
+.panel {
   width: min(100%, 46rem);
   margin-inline: auto;
   padding: clamp(1.5rem, 6vw, 4rem);
@@ -26,11 +77,24 @@ body {
 }
 
 h1 {
-  max-width: 15ch;
   margin: 0 0 2rem;
   font-size: clamp(2rem, 7vw, 3.75rem);
   line-height: 1.08;
   letter-spacing: -0.035em;
+}
+
+.welcome h1 {
+  max-width: 15ch;
+}
+
+.panel p {
+  max-width: 50ch;
+  margin: 0 0 1.5rem;
+  line-height: 1.6;
+}
+
+.panel p:last-child {
+  margin-bottom: 0;
 }
 
 .clock {
