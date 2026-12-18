@@ -1,0 +1,16 @@
+docx.h1 "Карточка товара"
+docx.h2 (@product.name.presence || @product.sku)
+docx.p "Артикул: #{@product.sku}"
+docx.p "Цена: #{number_to_currency(@product.price, unit: '₽', format: '%n %u', separator: ',', delimiter: ' ')}"
+docx.h2 "Остатки по складам"
+
+data = [["Склад", "Количество, шт."]]
+@stock_items.each do |item|
+  data << [item.warehouse.name, item.quantity.to_s]
+end
+
+docx.table data, border_size: 4, border_color: "ACBAAE" do
+  cell_style rows.first, bold: true, background: "E3EEE6"
+  cell_style cols[0], width: 5700
+  cell_style cols[1], width: 2200
+end

@@ -6,5 +6,6 @@ section.panel.panel--wide
     = link_to "Добавить остаток", new_stock_item_path, class: "btn btn-success"
     = link_to "Остатки по складам (Excel)", stock_report_path(format: :xlsx), class: "btn btn-outline-success", data: { turbo: false }
     = link_to "Итоги по товарам (Excel)", stock_totals_report_path(format: :xlsx), class: "btn btn-outline-success", data: { turbo: false }
+    = link_to "Инвентаризационная ведомость (Word)", stocktaking_report_path(format: :docx), class: "btn btn-outline-success", data: { turbo: false }
   = turbo_frame_tag "stock_results", data: { turbo_action: "advance" } do
     = render "results"

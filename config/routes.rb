@@ -13,5 +13,7 @@ Rails.application.routes.draw do
   resources :stock_items
   get "reports/stock", to: "inventory_reports#stock", as: :stock_report, defaults: { format: :xlsx }
   get "reports/totals", to: "inventory_reports#totals", as: :stock_totals_report, defaults: { format: :xlsx }
+  get "reports/products/:id", to: "inventory_reports#product_card", as: :product_card_report, defaults: { format: :docx }
+  get "reports/stocktaking", to: "inventory_reports#statement", as: :stocktaking_report, defaults: { format: :docx }
   get "uploads/images/:signed_id/*filename", to: "product_images#show", as: :rails_blob, format: false
 end

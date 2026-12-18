@@ -1,0 +1,13 @@
+docx.h1 "Инвентаризационная ведомость"
+
+data = [["Товар", "Склад", "Количество, шт."]]
+@stock_items.each do |item|
+  data << [item.product.name.presence || item.product.sku, item.warehouse.name, item.quantity.to_s]
+end
+
+docx.table data, border_size: 4, border_color: "ACBAAE" do
+  cell_style rows.first, bold: true, background: "E3EEE6"
+  cell_style cols[0], width: 3100
+  cell_style cols[1], width: 2900
+  cell_style cols[2], width: 1900
+end

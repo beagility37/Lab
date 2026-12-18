@@ -19,6 +19,7 @@ section.panel.panel--wide
     - if current_user.admin?
       = link_to "Редактировать", edit_product_path(@product), class: "btn btn-outline-success"
       = button_to "Удалить", @product, method: :delete, form: { data: { turbo_confirm: "Удалить товар?" } }, class: "btn btn-outline-danger"
+    = link_to "Карточка товара (Word)", product_card_report_path(@product, format: :docx), class: "btn btn-outline-success", data: { turbo: false }
     = link_to "К списку товаров", products_path
   h2 Остатки по складам
   = render "stock_items/table", stock_items: @stock_items
