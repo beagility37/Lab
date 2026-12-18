@@ -11,5 +11,7 @@ Rails.application.routes.draw do
     resource :document, only: :show, controller: :warehouse_documents
   end
   resources :stock_items
+  get "reports/stock", to: "inventory_reports#stock", as: :stock_report, defaults: { format: :xlsx }
+  get "reports/totals", to: "inventory_reports#totals", as: :stock_totals_report, defaults: { format: :xlsx }
   get "uploads/images/:signed_id/*filename", to: "product_images#show", as: :rails_blob, format: false
 end

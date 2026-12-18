@@ -1,0 +1,17 @@
+workbook = xlsx_package.workbook
+workbook.escape_formulas = true
+title = workbook.styles.add_style(b: true, sz: 14)
+header = workbook.styles.add_style(b: true, bg_color: "E3EEE6")
+
+workbook.add_worksheet(name: "Остатки по складам") do |sheet|
+  sheet.add_row ["Остатки по складам"], style: title
+  sheet.merge_cells("A1:C1")
+  sheet.add_row ["Товар", "Склад", "Количество, шт."], style: header
+
+  @stock_items.each do |item|
+    sheet.add_row [item.product.name.presence || item.product.sku, item.warehouse.name, item.quantity],
+                  types: [:string, :string, :integer]
+  end
+
+  sheet.column_widths 35, 34, 19
+end
