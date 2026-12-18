@@ -4,7 +4,7 @@
 = form_with model: stock_item, class: "record-form", data: { controller: "stock-form", stock_form_skus_value: sku_by_product } do |form|
   .mb-3
     = form.label :product_id, "Товар", class: "form-label"
-    = form.collection_select :product_id, @products, :id, :name, { prompt: "Выберите товар" }, { required: true, class: "form-select", data: { stock_form_target: "product", action: "change->stock-form#syncSku" } }
+    = form.collection_select :product_id, @products, :id, ->(product) { product.name.presence || product.sku }, { prompt: "Выберите товар" }, { required: true, class: "form-select", data: { stock_form_target: "product", action: "change->stock-form#syncSku" } }
   .mb-3
     = label_tag "selected_product_sku", "Артикул", class: "form-label"
     = text_field_tag nil, stock_item.product&.sku, id: "selected_product_sku", readonly: true, class: "form-control", data: { stock_form_target: "sku" }

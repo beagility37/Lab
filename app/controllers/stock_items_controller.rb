@@ -3,22 +3,33 @@ class StockItemsController < InventoryController
   before_action :load_form_options, only: [:new, :create, :edit, :update]
 
   def index
-    @stock_items = StockItem.includes(:product, :warehouse).order(:id)
+    filters = params.permit(:query, :warehouse_id)
+    @query = filters[:query].to_s.strip
+    @warehouse_id = filters[:warehouse_id].presence
+    @warehouses = warehouse_scope.order(:name, :id)
+    @stock_items = stock_item_scope.includes(:product, :warehouse).order(:id)
+    @stock_items = @stock_items.where(warehouse_id: @warehouse_id) if @warehouse_id
+    if @query.present?
+      term = "%#{ActiveRecord::Base.sanitize_sql_like(@query)}%"
+      @stock_items = @stock_items.joins(:product).where(
+        "products.name ILIKE :term OR products.sku ILIKE :term", term: term
+      )
+    end
   end
 
   def show
   end
 
   def new
-    @stock_item = StockItem.new
+    @stock_item = stock_item_scope.new
   end
 
   def create
-    @stock_item = StockItem.new(stock_item_params)
+    @stock_item = stock_item_scope.new(stock_item_params)
     if @stock_item.save
       redirect_to @stock_item, notice: "Остаток добавлен.", status: :see_other
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
@@ -29,7 +40,7 @@ class StockItemsController < InventoryController
     if @stock_item.update(stock_item_params)
       redirect_to @stock_item, notice: "Изменения сохранены.", status: :see_other
     else
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 
@@ -41,15 +52,23 @@ class StockItemsController < InventoryController
   private
 
   def set_stock_item
-    @stock_item = StockItem.find(params[:id])
+    @stock_item = stock_item_scope.find(params[:id])
   end
 
   def load_form_options
     @products = Product.order(:name, :id)
-    @warehouses = Warehouse.order(:name, :id)
+    @warehouses = warehouse_scope.order(:name, :id)
   end
 
   def stock_item_params
-    params.require(:stock_item).permit(:product_id, :warehouse_id, :quantity)
+    attributes = params.require(:stock_item).permit(:product_id, :warehouse_id, :quantity)
+    return attributes if current_user.admin?
+
+    selected_warehouse = attributes[:warehouse_id].presence
+    if selected_warehouse && selected_warehouse.to_s != current_user.warehouse_id.to_s
+      raise ActiveRecord::RecordNotFound
+    end
+
+    attributes.merge(warehouse_id: current_user.warehouse_id)
   end
 end

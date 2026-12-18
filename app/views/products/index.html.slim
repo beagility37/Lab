@@ -2,8 +2,9 @@
 
 section.panel.panel--wide
   h1 Товары
-  .page-actions
-    = link_to "Добавить товар", new_product_path, class: "btn btn-success"
+  - if current_user.admin?
+    .page-actions
+      = link_to "Добавить товар", new_product_path, class: "btn btn-success"
   - if @products.any?
     .table-responsive
       table.table.table-striped.align-middle
@@ -12,7 +13,7 @@ section.panel.panel--wide
             th scope="col" Название
             th scope="col" Артикул
             th.text-end scope="col" Цена
-            th.text-end scope="col" Общий остаток
+            th.text-end scope="col" = current_user.admin? ? "Общий остаток" : "Остаток на складе"
         tbody
           = render partial: "product_row", collection: @products, as: :product
   - else

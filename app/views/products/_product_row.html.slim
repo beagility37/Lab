@@ -2,4 +2,4 @@ tr
   td = link_to product.name.presence || product.sku, product
   td = product.sku
   td.text-end = number_to_currency(product.price, unit: "₽", format: "%n %u", separator: ",", delimiter: " ")
-  td.text-end = format_stock_quantity(product.quantity)
+  td.text-end = format_stock_quantity(@quantities ? @quantities.fetch(product.id, 0) : product.quantity)

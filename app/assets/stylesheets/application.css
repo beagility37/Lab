@@ -123,6 +123,30 @@ h1 {
   margin-inline: auto;
 }
 
+.session-controls,
+.stock-filters__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.session-controls {
+  font-size: 0.9rem;
+}
+
+.stock-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.stock-filters > div:first-child {
+  flex: 1 1 13rem;
+}
+
 .clock {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));

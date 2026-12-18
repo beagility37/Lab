@@ -1,12 +1,15 @@
 class ProductsController < InventoryController
+  before_action :require_admin, only: [:new, :create, :edit, :update, :destroy]
   before_action :set_product, only: [:show, :edit, :update, :destroy]
 
   def index
-    @products = Product.order(:name, :id)
+    @products = product_scope.order(:name, :id)
+    @quantities = stock_item_scope.group(:product_id).sum(:quantity) if current_user.stockkeeper?
   end
 
   def show
-    @stock_items = @product.stock_items.includes(:product, :warehouse).order(:id)
+    @stock_items = stock_item_scope.where(product_id: @product.id).includes(:product, :warehouse).order(:id)
+    @quantity = current_user.admin? ? @product.quantity : @stock_items.sum(:quantity)
   end
 
   def new
@@ -18,7 +21,7 @@ class ProductsController < InventoryController
     if @product.save
       redirect_to @product, notice: "Товар добавлен.", status: :see_other
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
@@ -29,7 +32,7 @@ class ProductsController < InventoryController
     if @product.update(product_params)
       redirect_to @product, notice: "Изменения сохранены.", status: :see_other
     else
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 
@@ -44,7 +47,7 @@ class ProductsController < InventoryController
   private
 
   def set_product
-    @product = Product.find(params[:id])
+    @product = product_scope.find(params[:id])
   end
 
   def product_params

@@ -7,11 +7,12 @@ section.panel.panel--wide
     dd = @product.sku
     dt Цена
     dd = number_to_currency(@product.price, unit: "₽", format: "%n %u", separator: ",", delimiter: " ")
-    dt Общий остаток
-    dd = format_stock_quantity(@product.quantity)
+    dt = current_user.admin? ? "Общий остаток" : "Остаток на складе"
+    dd = format_stock_quantity(@quantity)
   .page-actions
-    = link_to "Редактировать", edit_product_path(@product), class: "btn btn-outline-success"
-    = button_to "Удалить", @product, method: :delete, form: { data: { turbo_confirm: "Удалить товар?" } }, class: "btn btn-outline-danger"
+    - if current_user.admin?
+      = link_to "Редактировать", edit_product_path(@product), class: "btn btn-outline-success"
+      = button_to "Удалить", @product, method: :delete, form: { data: { turbo_confirm: "Удалить товар?" } }, class: "btn btn-outline-danger"
     = link_to "К списку товаров", products_path
   h2 Остатки по складам
   = render "stock_items/table", stock_items: @stock_items

@@ -1,8 +1,9 @@
 class WarehousesController < InventoryController
+  before_action :require_admin, only: [:new, :create, :edit, :update, :destroy]
   before_action :set_warehouse, only: [:show, :edit, :update, :destroy]
 
   def index
-    @warehouses = Warehouse.order(:name, :id)
+    @warehouses = warehouse_scope.order(:name, :id)
   end
 
   def show
@@ -18,7 +19,7 @@ class WarehousesController < InventoryController
     if @warehouse.save
       redirect_to @warehouse, notice: "Склад добавлен.", status: :see_other
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
@@ -29,7 +30,7 @@ class WarehousesController < InventoryController
     if @warehouse.update(warehouse_params)
       redirect_to @warehouse, notice: "Изменения сохранены.", status: :see_other
     else
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 
@@ -37,14 +38,14 @@ class WarehousesController < InventoryController
     if @warehouse.destroy
       redirect_to warehouses_path, notice: "Склад удалён.", status: :see_other
     else
-      redirect_to @warehouse, alert: "Нельзя удалить склад с остатками.", status: :see_other
+      redirect_to @warehouse, alert: "Нельзя удалить склад с остатками или назначенными кладовщиками.", status: :see_other
     end
   end
 
   private
 
   def set_warehouse
-    @warehouse = Warehouse.find(params[:id])
+    @warehouse = warehouse_scope.find(params[:id])
   end
 
   def warehouse_params

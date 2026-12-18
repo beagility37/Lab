@@ -2,8 +2,9 @@
 
 section.panel.panel--wide
   h1 Склады
-  .page-actions
-    = link_to "Добавить склад", new_warehouse_path, class: "btn btn-success"
+  - if current_user.admin?
+    .page-actions
+      = link_to "Добавить склад", new_warehouse_path, class: "btn btn-success"
   .table-responsive
     table.table.table-striped
       thead

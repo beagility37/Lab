@@ -4,6 +4,8 @@ Rails.application.routes.draw do
   get "contact", to: "pages#contact", as: :contact
   get "up", to: "rails/health#show", as: :rails_health_check
 
+  devise_for :users, only: [:sessions]
+
   resources :products
   resources :warehouses
   resources :stock_items

@@ -29,4 +29,21 @@ ApplicationRecord.transaction do
       end
     end
   end
+
+  accounts = [
+    [ENV["WAREHOUSE_ADMIN_EMAIL"], ENV["WAREHOUSE_ADMIN_PASSWORD"], "admin", nil],
+    [ENV["WAREHOUSE_STOCKKEEPER_EMAIL"], ENV["WAREHOUSE_STOCKKEEPER_PASSWORD"], "stockkeeper", central]
+  ]
+
+  accounts.each do |email, password, role, warehouse|
+    next if email.blank? && password.blank?
+    raise ArgumentError, "Для роли #{role} нужны и адрес электронной почты, и пароль." if email.blank? || password.blank?
+
+    user = User.find_or_initialize_by(email: email.strip.downcase)
+    if user.new_record?
+      user.update!(password: password, role: role, warehouse: warehouse)
+    elsif user.role != role || user.warehouse_id != warehouse&.id
+      raise ArgumentError, "Существующая учётная запись не соответствует роли #{role} или складу."
+    end
+  end
 end

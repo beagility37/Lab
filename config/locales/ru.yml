@@ -8,6 +8,9 @@ ru:
       not_a_number: "должно быть числом"
       not_an_integer: "должно быть целым числом"
       greater_than_or_equal_to: "должно быть больше или равно %{count}"
+      too_short: "должен содержать не менее %{count} символов"
+      too_long: "должен содержать не более %{count} символов"
+      invalid: "имеет неверный формат"
   activerecord:
     attributes:
       product:
@@ -21,6 +24,11 @@ ru:
         product_id: "Товар"
         warehouse: "Склад"
         quantity: "Количество"
+      user:
+        email: "Электронная почта"
+        password: "Пароль"
+        role: "Роль"
+        warehouse: "Склад"
     errors:
       models:
         stock_item:
@@ -36,3 +44,11 @@ ru:
       - Четверг
       - Пятница
       - Суббота
+  devise:
+    failure:
+      unauthenticated: "Войдите, чтобы открыть раздел склада."
+      invalid: "Неверная электронная почта или пароль."
+      not_found_in_database: "Неверная электронная почта или пароль."
+    sessions:
+      signed_in: "Вы вошли в систему."
+      signed_out: "Вы вышли из системы."

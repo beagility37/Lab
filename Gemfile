@@ -29,6 +29,7 @@ gem "slim-rails", "~> 4.0"
 gem "bootstrap", "~> 5.3.8"
 gem "sassc-rails", "~> 2.1"
 gem "jquery-rails", "~> 4.6"
+gem "devise", "~> 5.0.2"
 
 # Use Redis adapter to run Action Cable in production
 # gem "redis", ">= 4.0.1"
