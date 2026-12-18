@@ -1,0 +1,55 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #142b29;
+  background-color: #eef4f0;
+}
+
+body {
+  display: grid;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: clamp(1rem, 6vw, 5rem);
+  box-sizing: border-box;
+}
+
+.welcome {
+  width: min(100%, 46rem);
+  margin-inline: auto;
+  padding: clamp(1.5rem, 6vw, 4rem);
+  box-sizing: border-box;
+  border: 1px solid #d6e3db;
+  border-top: 0.35rem solid #257460;
+  border-radius: 1.25rem;
+  background-color: #fff;
+  box-shadow: 0 1.25rem 3rem #142b290d;
+}
+
+h1 {
+  max-width: 15ch;
+  margin: 0 0 2rem;
+  font-size: clamp(2rem, 7vw, 3.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.clock {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 1.75rem;
+  margin: 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid #d6e3db;
+}
+
+.clock dt {
+  color: #49645e;
+  font-size: 0.9rem;
+}
+
+.clock dd {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.2rem, 4vw, 1.65rem);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
