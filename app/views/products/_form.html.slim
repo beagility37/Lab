@@ -10,6 +10,12 @@
   .mb-3
     = form.label :price, "Цена, ₽", class: "form-label"
     = form.number_field :price, min: 0, step: "0.01", required: true, class: "form-control"
+  .mb-3
+    = form.label :cover, "Основное изображение", class: "form-label"
+    = form.file_field :cover, accept: Product::IMAGE_CONTENT_TYPES.join(","), class: "form-control"
+  .mb-3
+    = form.label :images, "Дополнительные изображения", class: "form-label"
+    = form.file_field :images, multiple: true, include_hidden: false, accept: Product::IMAGE_CONTENT_TYPES.join(","), class: "form-control"
   .page-actions
     = form.submit "Сохранить", class: "btn btn-success"
     = link_to "К списку товаров", products_path

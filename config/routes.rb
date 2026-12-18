@@ -7,6 +7,9 @@ Rails.application.routes.draw do
   devise_for :users, only: [:sessions]
 
   resources :products
-  resources :warehouses
+  resources :warehouses do
+    resource :document, only: :show, controller: :warehouse_documents
+  end
   resources :stock_items
+  get "uploads/images/:signed_id/*filename", to: "product_images#show", as: :rails_blob, format: false
 end

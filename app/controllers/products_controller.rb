@@ -17,7 +17,8 @@ class ProductsController < InventoryController
   end
 
   def create
-    @product = Product.new(product_params.merge(quantity: 0))
+    @product = Product.new(quantity: 0)
+    assign_product_attributes
     if @product.save
       redirect_to @product, notice: "Товар добавлен.", status: :see_other
     else
@@ -29,7 +30,8 @@ class ProductsController < InventoryController
   end
 
   def update
-    if @product.update(product_params)
+    assign_product_attributes
+    if @product.save
       redirect_to @product, notice: "Изменения сохранены.", status: :see_other
     else
       render :edit, status: :unprocessable_content
@@ -51,6 +53,19 @@ class ProductsController < InventoryController
   end
 
   def product_params
-    params.require(:product).permit(:name, :sku, :price)
+    params.require(:product).permit(:name, :sku, :price, :cover, images: [])
+  end
+
+  def assign_product_attributes
+    attributes = product_params
+    uploads = Array(attributes.delete(:images)).reject(&:blank?)
+    cover = attributes.delete(:cover).presence
+    unless uploads.all?(ActionDispatch::Http::UploadedFile) && (cover.nil? || cover.is_a?(ActionDispatch::Http::UploadedFile))
+      raise ActionController::BadRequest, "Expected uploaded image files"
+    end
+
+    @product.assign_attributes(attributes)
+    @product.images = @product.images.blobs + uploads if uploads.any?
+    @product.cover = cover if cover
   end
 end

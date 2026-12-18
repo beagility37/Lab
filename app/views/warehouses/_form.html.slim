@@ -7,6 +7,9 @@
   .mb-3
     = form.label :location, "Адрес", class: "form-label"
     = form.text_field :location, class: "form-control"
+  .mb-3
+    = form.label :document, "Внутренний документ", class: "form-label"
+    = form.file_field :document, class: "form-control"
   .page-actions
     = form.submit "Сохранить", class: "btn btn-success"
     = link_to "К списку складов", warehouses_path

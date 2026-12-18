@@ -49,6 +49,12 @@ class WarehousesController < InventoryController
   end
 
   def warehouse_params
-    params.require(:warehouse).permit(:name, :location)
+    attributes = params.require(:warehouse).permit(:name, :location, :document)
+    document = attributes[:document].presence
+    if document && !document.is_a?(ActionDispatch::Http::UploadedFile)
+      raise ActionController::BadRequest, "Expected an uploaded document"
+    end
+    attributes.delete(:document) unless document
+    attributes
   end
 end

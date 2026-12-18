@@ -17,8 +17,11 @@ ru:
         sku: "Артикул"
         price: "Цена"
         quantity: "Количество"
+        images: "Изображения"
+        cover: "Основное изображение"
       warehouse:
         name: "Название"
+        document: "Документ"
       stock_item:
         product: "Товар"
         product_id: "Товар"

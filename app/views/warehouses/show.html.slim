@@ -9,6 +9,8 @@ section.panel.panel--wide
     - if current_user.admin?
       = link_to "Редактировать", edit_warehouse_path(@warehouse), class: "btn btn-outline-success"
       = button_to "Удалить", @warehouse, method: :delete, form: { data: { turbo_confirm: "Удалить склад?" } }, class: "btn btn-outline-danger"
+      - if @warehouse.document.attached?
+        = link_to "Скачать внутренний документ", warehouse_document_path(@warehouse), class: "btn btn-outline-success"
     = link_to "К списку складов", warehouses_path
   h2 Товары на складе
   = render "stock_items/table", stock_items: @stock_items

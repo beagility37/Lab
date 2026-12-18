@@ -2,6 +2,12 @@
 
 section.panel.panel--wide
   h1 = @product.name.presence || @product.sku
+  - if @product.cover.attached? || @product.images.attached?
+    .product-gallery
+      - if @product.cover.attached?
+        = image_tag rails_blob_path(@product.cover.blob.signed_id, @product.cover.filename.to_s), alt: "Основное изображение товара", class: "product-gallery__cover"
+      - @product.images.each do |photo|
+        = image_tag rails_blob_path(photo.blob.signed_id, photo.filename.to_s), alt: "Изображение товара", loading: "lazy"
   dl
     dt Артикул
     dd = @product.sku

@@ -66,7 +66,8 @@ a:focus-visible {
 }
 
 .panel {
-  width: min(100%, 46rem);
+  width: 100%;
+  max-width: 46rem;
   margin-inline: auto;
   padding: clamp(1.5rem, 6vw, 4rem);
   box-sizing: border-box;
@@ -99,7 +100,7 @@ h1 {
 }
 
 .panel--wide {
-  width: min(100%, 68rem);
+  max-width: 68rem;
 }
 
 .panel--wide h1 {
@@ -119,7 +120,8 @@ h1 {
 }
 
 .flash-message {
-  width: min(100%, 68rem);
+  width: 100%;
+  max-width: 68rem;
   margin-inline: auto;
 }
 
@@ -147,9 +149,30 @@ h1 {
   flex: 1 1 13rem;
 }
 
+.product-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.product-gallery img {
+  width: 7rem;
+  height: 7rem;
+  object-fit: contain;
+  border: 1px solid #d6e3db;
+  border-radius: 0.5rem;
+}
+
+.product-gallery .product-gallery__cover {
+  width: 11rem;
+  height: 11rem;
+}
+
 .clock {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.75rem;
   margin: 0;
   padding-top: 1.5rem;
@@ -166,4 +189,10 @@ h1 {
   font-size: clamp(1.2rem, 4vw, 1.65rem);
   font-weight: 650;
   font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 32rem) {
+  .clock {
+    grid-template-columns: 1fr;
+  }
 }

@@ -18,6 +18,7 @@ module WarehouseManagement
 
     config.time_zone = "Europe/Moscow"
     config.i18n.default_locale = :ru
+    config.active_storage.draw_routes = false
 
     # Configuration for the application, engines, and railties goes here.
     #
