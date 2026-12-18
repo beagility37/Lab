@@ -30,6 +30,18 @@ class StockItemTest < ActiveSupport::TestCase
     assert duplicate.valid?
   end
 
+  test "standalone validation still sees a duplicate marked for removal by its product" do
+    existing = @product.stock_items.create!(warehouse: @warehouse, quantity: 5)
+    @product.stock_items_attributes = [
+      { id: existing.id, _destroy: "1" },
+      { warehouse_id: @warehouse.id, quantity: 17 }
+    ]
+    replacement = @product.stock_items.find(&:new_record?)
+
+    assert_not replacement.valid?
+    assert replacement.errors.of_kind?(:product_id, :taken)
+  end
+
   test "product total follows creation, update and deletion of a stock item" do
     StockItem.create!(product: @product, warehouse: @other_warehouse, quantity: 3)
     item = @warehouse.stock_items.build(product: @product, quantity: 5)
