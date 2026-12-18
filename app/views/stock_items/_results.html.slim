@@ -1,0 +1,15 @@
+= form_with url: stock_items_path, method: :get, class: "stock-filters" do |form|
+  - if @sort
+    = form.hidden_field :sort, value: @sort
+    = form.hidden_field :direction, value: @direction
+  div
+    = form.label :query, "Товар или артикул", class: "form-label"
+    = form.search_field :query, value: @query, class: "form-control"
+  div
+    = form.label :warehouse_id, "Склад", class: "form-label"
+    = form.collection_select :warehouse_id, @warehouses, :id, :name, { selected: @warehouse_id, include_blank: "Все доступные склады" }, { class: "form-select" }
+  .stock-filters__actions
+    = form.submit "Найти", class: "btn btn-success"
+    - if @query.present? || @warehouse_id || @sort
+      = link_to "Сбросить", stock_items_path, class: "btn btn-link"
+= render "table", stock_items: @stock_items, sortable: true

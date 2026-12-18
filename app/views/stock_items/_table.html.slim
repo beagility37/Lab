@@ -3,10 +3,11 @@
     table.table.table-striped.align-middle
       thead
         tr
-          th scope="col" Товар
-          th scope="col" Артикул
-          th scope="col" Склад
-          th.text-end scope="col" Количество
+          - [["Товар", "name"], ["Артикул", "sku"], ["Склад", "warehouse"], ["Количество", "quantity"]].each do |label, key|
+            - if local_assigns[:sortable]
+              = stock_sort_heading(label, key)
+            - else
+              th scope="col" class=("text-end" if key == "quantity") = label
       tbody
         = render partial: "stock_items/stock_item_row", collection: stock_items, as: :stock_item
 - else

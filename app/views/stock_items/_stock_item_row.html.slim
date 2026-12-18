@@ -1,6 +1,6 @@
 - low_stock = low_stock?(stock_item.quantity)
 tr class=("table-warning" if low_stock)
-  td = link_to stock_item.product.name.presence || stock_item.product.sku, stock_item
+  td = link_to stock_item.product.name.presence || stock_item.product.sku, stock_item, data: { turbo_frame: "_top" }
   td = stock_item.product.sku
   td = stock_item.warehouse.name
   td.text-end

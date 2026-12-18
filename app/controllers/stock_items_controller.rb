@@ -1,11 +1,20 @@
 class StockItemsController < InventoryController
+  SORT_COLUMNS = {
+    "name" => Product.arel_table[:name],
+    "sku" => Product.arel_table[:sku],
+    "warehouse" => Warehouse.arel_table[:name],
+    "quantity" => StockItem.arel_table[:quantity]
+  }.freeze
+
   before_action :set_stock_item, only: [:show, :edit, :update, :destroy]
   before_action :load_form_options, only: [:new, :create, :edit, :update]
 
   def index
-    filters = params.permit(:query, :warehouse_id)
+    filters = params.permit(:query, :warehouse_id, :sort, :direction)
     @query = filters[:query].to_s.strip
     @warehouse_id = filters[:warehouse_id].presence
+    @sort = filters[:sort].presence_in(SORT_COLUMNS.keys)
+    @direction = filters[:direction] == "desc" ? "desc" : "asc"
     @warehouses = warehouse_scope.order(:name, :id)
     @stock_items = stock_item_scope.includes(:product, :warehouse).order(:id)
     @stock_items = @stock_items.where(warehouse_id: @warehouse_id) if @warehouse_id
@@ -14,6 +23,19 @@ class StockItemsController < InventoryController
       @stock_items = @stock_items.joins(:product).where(
         "products.name ILIKE :term OR products.sku ILIKE :term", term: term
       )
+    end
+
+    if @sort
+      column = SORT_COLUMNS.fetch(@sort)
+      ordering = @direction == "desc" ? column.desc : column.asc
+      @stock_items = @stock_items.joins(:product, :warehouse).reorder(ordering, StockItem.arel_table[:id].asc)
+    end
+
+    # Turbo keeps the stream Accept header when following a form redirect.
+    if request.format.turbo_stream? && (turbo_frame_request? || params[:format] == "turbo_stream")
+      render turbo_stream: turbo_stream.update("stock_results", partial: "stock_items/results")
+    else
+      render :index, formats: [:html]
     end
   end
 

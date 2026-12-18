@@ -7,6 +7,8 @@ html lang="ru"
       = content_for?(:title) ? "#{yield(:title)} — Система управления складом" : "Система управления складом"
     = csrf_meta_tags
     = csp_meta_tag
+    = turbo_exempts_page_from_cache_tag if user_signed_in?
+    = yield :head
     = stylesheet_link_tag "framework", "application", "data-turbo-track": "reload"
     = javascript_importmap_tags
   body
