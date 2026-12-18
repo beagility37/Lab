@@ -10,13 +10,7 @@ html lang="ru"
     = stylesheet_link_tag "framework", "application", "data-turbo-track": "reload"
     = javascript_importmap_tags
   body
-    header.site-header
-      .site-header__inner
-        = link_to "Склад", root_path, class: "brand", aria: { label: "Склад — главная страница" }
-        nav.site-nav aria-label="Основная навигация"
-          - links = [["Главная", root_path], ["Товары", products_path], ["Склады", warehouses_path], ["Остатки", stock_items_path], ["О системе", about_path], ["Контакты", contact_path]]
-          - links.each do |label, path|
-            = link_to label, path, aria: { current: ("page" if current_page?(path)) }
+    = render "shared/navigation"
     main.page-content
       - if notice
         p.alert.alert-success.flash-message role="status" = notice

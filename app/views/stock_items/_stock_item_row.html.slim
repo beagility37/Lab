@@ -1,0 +1,5 @@
+tr
+  td = link_to stock_item.product.name.presence || stock_item.product.sku, stock_item
+  td = stock_item.product.sku
+  td = stock_item.warehouse.name
+  td.text-end = stock_item.quantity

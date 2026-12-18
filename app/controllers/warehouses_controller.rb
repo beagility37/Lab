@@ -6,6 +6,7 @@ class WarehousesController < InventoryController
   end
 
   def show
+    @stock_items = @warehouse.stock_items.includes(:product, :warehouse).order(:id)
   end
 
   def new

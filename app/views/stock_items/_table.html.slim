@@ -1,0 +1,13 @@
+- if stock_items.any?
+  .table-responsive
+    table.table.table-striped.align-middle
+      thead
+        tr
+          th scope="col" Товар
+          th scope="col" Артикул
+          th scope="col" Склад
+          th.text-end scope="col" Количество
+      tbody
+        = render partial: "stock_items/stock_item_row", collection: stock_items, as: :stock_item
+- else
+  p Остатков пока нет.
